@@ -1,0 +1,45 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.MediLocker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondaryVariant">@color/teal_700</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
+    </style>
+
+    <style name="Theme.MediLocker.NoActionBar" parent="Theme.MediLocker">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.MediLocker.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="android:windowBackground">@color/dash_card</item>
+        <item name="colorSurface">@color/dash_card</item>
+        <item name="colorPrimary">@color/dash_primary</item>
+        <item name="colorSecondary">@color/dash_accent</item>
+        <item name="android:textColorPrimary">@color/dash_text_primary</item>
+        <item name="android:textColorSecondary">@color/dash_text_secondary</item>
+    </style>
+
+    <style name="Theme.MediLocker.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="CircleAppearance">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="RoundedCorner8">
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="Theme.MediLocker.PopupOverlay" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:textColor">@color/black</item>
+        <item name="android:background">@color/white</item>
+    </style>
+</resources>

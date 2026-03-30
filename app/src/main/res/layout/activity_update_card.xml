@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dash_background">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/dash_primary"
+            app:title="Update NFC Card"
+            app:titleTextColor="@color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_fill_from_record"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Fill from Patient Record"
+                    app:icon="@drawable/ic_nav_records"
+                    android:layout_marginBottom="16dp"/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Patient Name"
+                    app:startIconDrawable="@drawable/ic_nav_profile"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="50"
+                    android:layout_marginBottom="12dp"
+                    app:hintTextColor="@color/dash_text_secondary"
+                    android:textColorHint="@color/dash_text_secondary"
+                    app:boxStrokeColor="@color/dash_primary"
+                    app:startIconTint="@color/dash_text_secondary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:maxLength="50" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Age"
+                    app:startIconDrawable="@drawable/ic_nav_records"
+                    android:layout_marginBottom="12dp"
+                    app:hintTextColor="@color/dash_text_secondary"
+                    android:textColorHint="@color/dash_text_secondary"
+                    app:boxStrokeColor="@color/dash_primary"
+                    app:startIconTint="@color/dash_text_secondary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_age"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:textColor="@color/white"
+                        android:maxLength="3" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Blood Group"
+                    app:startIconDrawable="@drawable/ic_nav_records"
+                    android:layout_marginBottom="12dp"
+                    app:hintTextColor="@color/dash_text_secondary"
+                    android:textColorHint="@color/dash_text_secondary"
+                    app:boxStrokeColor="@color/dash_primary"
+                    app:startIconTint="@color/dash_text_secondary">
+                    <AutoCompleteTextView
+                        android:id="@+id/spinner_blood_group"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Allergies"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="200"
+                    android:layout_marginBottom="12dp"
+                    app:hintTextColor="@color/dash_text_secondary"
+                    android:textColorHint="@color/dash_text_secondary"
+                    app:boxStrokeColor="@color/dash_primary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_allergies"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:maxLength="200" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Recent Operation"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="200"
+                    android:layout_marginBottom="12dp"
+                    app:hintTextColor="@color/dash_text_secondary"
+                    android:textColorHint="@color/dash_text_secondary"
+                    app:boxStrokeColor="@color/dash_primary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_recent_operation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:maxLength="200" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Emergency Contact Info"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="8dp"/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Contact Name"
+                    app:startIconDrawable="@drawable/ic_nav_profile"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="50"
+                    android:layout_marginBottom="12dp"
+                    app:hintTextColor="@color/dash_text_secondary"
+                    android:textColorHint="@color/dash_text_secondary"
+                    app:boxStrokeColor="@color/dash_primary"
+                    app:startIconTint="@color/dash_text_secondary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_emergency_contact_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:maxLength="50" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Contact Phone"
+                    app:startIconDrawable="@drawable/ic_nav_records"
+                    android:layout_marginBottom="24dp"
+                    app:hintTextColor="@color/dash_text_secondary"
+                    android:textColorHint="@color/dash_text_secondary"
+                    app:boxStrokeColor="@color/dash_primary"
+                    app:startIconTint="@color/dash_text_secondary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_emergency_contact_phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:inputType="phone" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_write_to_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="Tap Card to Write"
+                    app:cornerRadius="12dp"
+                    android:enabled="false"/>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout
+            android:id="@+id/layout_nfc_progress"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#E6FFFFFF"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/img_nfc_pulse"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/ic_nfc"
+                app:tint="@color/dash_primary" />
+
+            <TextView
+                android:id="@+id/text_nfc_progress_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Ready to write.\nPlease tap the card."
+                android:textAlignment="center"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textColor="@color/dash_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cancel_write"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="Cancel" />
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
