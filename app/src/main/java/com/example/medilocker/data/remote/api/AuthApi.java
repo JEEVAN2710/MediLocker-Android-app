@@ -121,7 +121,7 @@ public interface AuthApi {
     @PUT("auth/profile")
     Call<BaseApiResponse<UserProfile>> updateProfile(@Body UserProfile profile);
 
-    @POST("auth/refresh-token")
+    @POST("auth/refresh")
     Call<LoginResponse> refreshToken(@Body RefreshRequest request);
 
     @POST("auth/change-password")

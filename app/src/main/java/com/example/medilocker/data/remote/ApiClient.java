@@ -45,7 +45,7 @@ public class ApiClient {
                         
                         // If 401 Unauthorized, try to refresh token
                         String path = original.url().encodedPath();
-                        if (response.code() == 401 && !path.contains("auth/login") && !path.contains("auth/register") && !path.contains("auth/refresh-token")) {
+                        if (response.code() == 401 && !path.contains("auth/login") && !path.contains("auth/register") && !path.contains("auth/refresh")) {
                             synchronized (ApiClient.class) {
                                 // Check if token was already refreshed by another thread
                                 String currentToken = SharedPrefManager.getInstance(context).getAuthToken();
