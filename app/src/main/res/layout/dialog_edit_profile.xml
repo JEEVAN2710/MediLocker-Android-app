@@ -77,6 +77,24 @@
                 android:textColor="@color/dash_text_primary" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:hint="Gender"
+            app:hintTextColor="@color/dash_primary"
+            app:boxStrokeColor="@color/dash_primary"
+            android:textColorHint="@color/dash_text_secondary">
+
+            <AutoCompleteTextView
+                android:id="@+id/spinnerGender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:textColor="@color/dash_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <LinearLayout
             android:id="@+id/layoutEmergencyInfo"
             android:layout_width="match_parent"

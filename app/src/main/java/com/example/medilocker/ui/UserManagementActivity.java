@@ -33,6 +33,12 @@ public class UserManagementActivity extends BaseActivity {
         setContentView(binding.getRoot());
         applyEdgeToEdge(binding.getRoot());
 
+        setSupportActionBar(binding.toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+        binding.toolbar.setNavigationOnClickListener(v -> finish());
+
         Repository repository = new Repository(this);
         ViewModelFactory factory = new ViewModelFactory(repository);
         viewModel = new ViewModelProvider(this, factory).get(AdminViewModel.class);

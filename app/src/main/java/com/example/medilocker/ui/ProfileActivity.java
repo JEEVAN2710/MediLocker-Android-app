@@ -63,6 +63,7 @@ public class ProfileActivity extends BaseActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
+        binding.toolbar.setNavigationOnClickListener(v -> finish());
 
         Repository repository = new Repository(this);
         ViewModelFactory factory = new ViewModelFactory(repository);
@@ -132,6 +133,7 @@ public class ProfileActivity extends BaseActivity {
         binding.textEmail.setText(profile.email);
         binding.textPhone.setText(profile.phone != null ? profile.phone : "Not provided");
         binding.textDOB.setText(profile.dateOfBirth != null ? profile.dateOfBirth : "Not provided");
+        binding.textGender.setText(profile.gender != null ? profile.gender : "Not provided");
 
         if ("patient".equals(profile.role)) {
             binding.labelBloodGroup.setVisibility(View.VISIBLE);
