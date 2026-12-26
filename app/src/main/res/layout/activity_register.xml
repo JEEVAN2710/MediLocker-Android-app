@@ -35,10 +35,10 @@
                     android:padding="32dp">
 
                     <ImageView
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
                         android:layout_gravity="center_horizontal"
-                        android:src="@drawable/ic_heartbeat" />
+                        android:src="@drawable/medilocker_logo" />
 
                     <TextView
                         android:layout_width="wrap_content"
