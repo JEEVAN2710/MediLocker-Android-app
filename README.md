@@ -1,6 +1,15 @@
-# EHR Backend API Documentation
+# EHR Backend & MediLocker Android App
 
 **Base URL**: `https://ehr-backend-uedr.onrender.com`
+
+## 📱 Download Android App
+You can download and install the latest version of the MediLocker Android App directly without using the Google Play Store:
+- **[📥 Download Latest APK from GitHub Releases](https://github.com/JEEVAN2710/MediLocker-Android-app/releases)**
+
+**Installation Instructions:**
+1. Click the link above and go to the **Releases** page of your repository.
+2. Download the `.apk` file attached to the latest release.
+3. Open the downloaded file on your Android phone and tap **Install** (if prompted, allow installation from "Unknown Sources").
 
 ## Authentication Endpoints
 - **POST** `/api/auth/register`: Register a new user
