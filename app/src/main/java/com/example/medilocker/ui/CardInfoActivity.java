@@ -5,10 +5,13 @@ import android.content.Intent;
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
+import com.bumptech.glide.Glide;
+import com.example.medilocker.R;
 import com.example.medilocker.databinding.ActivityCardInfoBinding;
 import com.example.medilocker.nfc.EmergencyData;
 import com.example.medilocker.nfc.NFCWriterHelper;
@@ -63,11 +66,12 @@ public class CardInfoActivity extends BaseActivity {
             String email = getIntent().getStringExtra("email");
             String phone = getIntent().getStringExtra("phone");
             String address = getIntent().getStringExtra("address");
+            String photoUrl = getIntent().getStringExtra("photoUrl");
 
             writeData = new EmergencyData(
                     name, age, gender, bloodGroup, allergies, recentOperation,
                     emergencyContactName, emergencyContactPhone, patientId,
-                    email, phone, address
+                    email, phone, address, photoUrl
             );
             
             isWriteMode = true;
@@ -101,6 +105,42 @@ public class CardInfoActivity extends BaseActivity {
         binding.tvPhone.setText(data.phone != null ? data.phone : "N/A");
         binding.tvGender.setText(data.gender != null ? data.gender : "N/A");
         binding.tvAddress.setText(data.address != null ? data.address : "N/A");
+
+        if (data.photoUrl != null && !data.photoUrl.isEmpty() && !"N/A".equals(data.photoUrl)) {
+            Glide.with(this)
+                    .load(data.photoUrl)
+                    .placeholder(R.drawable.ic_patient_profile)
+                    .error(R.drawable.ic_patient_profile)
+                    .circleCrop()
+                    .into(binding.ivProfile);
+        }
+
+        binding.ivProfile.setOnClickListener(v -> {
+            String url = null;
+            // Get the photoUrl from current displayed data
+            if (writeData != null && writeData.photoUrl != null) {
+                url = writeData.photoUrl;
+            }
+            // If we have the emergency data passed in
+            EmergencyData passedData = (EmergencyData) getIntent().getSerializableExtra("emergency_data");
+            if (passedData != null && passedData.photoUrl != null) {
+                url = passedData.photoUrl;
+            }
+
+            // Also check current data parameter (from NFC read)
+            if (url == null && data.photoUrl != null) {
+                url = data.photoUrl;
+            }
+
+            if (url != null && !url.isEmpty() && !"N/A".equals(url)) {
+                // Open in browser or show full-screen image dialog
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                startActivity(browserIntent);
+            } else {
+                Toast.makeText(this, "No photo available", Toast.LENGTH_SHORT).show();
+            }
+        });
+
         binding.tvLastUpdated.setText("Synchronized just now");
     }
 
@@ -115,6 +155,16 @@ public class CardInfoActivity extends BaseActivity {
         binding.tvPhone.setText(data.phone != null ? data.phone : "N/A");
         binding.tvGender.setText(data.gender != null ? data.gender : "N/A");
         binding.tvAddress.setText(data.address != null ? data.address : "N/A");
+
+        if (data.photoUrl != null && !data.photoUrl.isEmpty() && !"N/A".equals(data.photoUrl)) {
+            Glide.with(this)
+                    .load(data.photoUrl)
+                    .placeholder(R.drawable.ic_patient_profile)
+                    .error(R.drawable.ic_patient_profile)
+                    .circleCrop()
+                    .into(binding.ivProfile);
+        }
+
         binding.tvLastUpdated.setText("Awaiting NFC Connection");
     }
 

@@ -47,11 +47,23 @@ public class AddRecordActivity extends BaseActivity {
     private boolean isSearchByEmail = true;
     private Patient verifiedPatient = null;
 
-    private final ActivityResultLauncher<Intent> filePickerLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    selectedFileUri = result.getData().getData();
+    private final ActivityResultLauncher<String> filePickerLauncher = registerForActivityResult(
+            new ActivityResultContracts.GetContent(),
+            uri -> {
+                if (uri != null) {
+                    selectedFileUri = uri;
+                    try {
+                        // Take persistable URI permission if possible for long-term access
+                        if (uri.toString().contains("content://")) {
+                            final int takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION;
+                            try {
+                                getContentResolver().takePersistableUriPermission(uri, takeFlags);
+                            } catch (SecurityException e) {
+                                // Some providers don't support persistable permissions
+                            }
+                        }
+                    } catch (Exception ignored) {}
+
                     binding.imageFilePreview.setVisibility(View.VISIBLE);
                     binding.imageFilePreview.setImageURI(selectedFileUri);
                 }
@@ -126,8 +138,7 @@ public class AddRecordActivity extends BaseActivity {
 
         binding.btnAttachFile.setOnClickListener(v -> {
             if (verifiedPatient == null) return;
-            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-            filePickerLauncher.launch(intent);
+            filePickerLauncher.launch("image/*");
         });
 
         binding.btnCreateRecord.setOnClickListener(v -> createRecord());
@@ -225,56 +236,99 @@ public class AddRecordActivity extends BaseActivity {
     }
 
     private void uploadWithProgress(String title, String type, String description, String patientEmail) {
-        try {
-            InputStream inputStream = getContentResolver().openInputStream(selectedFileUri);
-            if (inputStream == null) return;
+        binding.layoutProgress.setVisibility(View.VISIBLE);
+        binding.btnCreateRecord.setEnabled(false);
+        binding.textStatus.setText("Preparing file...");
 
-            byte[] bytes = getBytes(inputStream);
-            RequestBody requestFile = RequestBody.create(MediaType.parse(getContentResolver().getType(selectedFileUri)), bytes);
-            
-            ProgressRequestBody progressRequestBody = new ProgressRequestBody(requestFile, percentage -> {
-                runOnUiThread(() -> {
-                    binding.progressBar.setProgress(percentage);
-                    binding.textStatus.setText("Uploading... " + percentage + "%");
-                });
-            });
+        new Thread(() -> {
+            try {
+                String mimeType = getContentResolver().getType(selectedFileUri);
+                if (mimeType == null) mimeType = "image/jpeg";
+                MediaType mediaType = MediaType.parse(mimeType);
 
-            MultipartBody.Part filePart = MultipartBody.Part.createFormData("file", "upload.jpg", progressRequestBody);
-            
-            RequestBody titleBody = RequestBody.create(MultipartBody.FORM, title);
-            RequestBody typeBody = RequestBody.create(MultipartBody.FORM, type);
-            RequestBody descriptionBody = RequestBody.create(MultipartBody.FORM, description);
-            RequestBody patientEmailBody = RequestBody.create(MultipartBody.FORM, patientEmail != null ? patientEmail : "");
+                // Get actual content length using AssetFileDescriptor
+                long length = -1;
+                try (android.content.res.AssetFileDescriptor fd = getContentResolver().openAssetFileDescriptor(selectedFileUri, "r")) {
+                    if (fd != null) {
+                        length = fd.getLength();
+                    }
+                } catch (Exception ignored) {}
 
-            binding.layoutProgress.setVisibility(View.VISIBLE);
-            binding.btnCreateRecord.setEnabled(false);
+                final long finalLength = length;
 
-            repository.records().createRecord(patientEmailBody, titleBody, descriptionBody, typeBody, filePart)
-                    .enqueue(new Callback<BaseApiResponse<MedicalRecord>>() {
-                        @Override
-                        public void onResponse(Call<BaseApiResponse<MedicalRecord>> call, Response<BaseApiResponse<MedicalRecord>> response) {
-                            binding.layoutProgress.setVisibility(View.GONE);
-                            binding.btnCreateRecord.setEnabled(true);
-                            if (response.isSuccessful() && response.body() != null && response.body().success) {
-                                Toast.makeText(AddRecordActivity.this, "Record uploaded successfully", Toast.LENGTH_SHORT).show();
-                                finish();
-                            } else {
-                                Toast.makeText(AddRecordActivity.this, "Upload failed: " + (response.body() != null ? response.body().message : response.code()), Toast.LENGTH_SHORT).show();
+                // Create RequestBody that reads from InputStream directly
+                RequestBody requestFile = new RequestBody() {
+                    @Override
+                    public MediaType contentType() {
+                        return mediaType;
+                    }
+
+                    @Override
+                    public long contentLength() {
+                        return finalLength;
+                    }
+
+                    @Override
+                    public void writeTo(@NonNull okio.BufferedSink sink) throws java.io.IOException {
+                        try (InputStream is = getContentResolver().openInputStream(selectedFileUri)) {
+                            if (is == null) return;
+                            byte[] buffer = new byte[8192]; // Larger buffer for efficiency
+                            int read;
+                            long total = 0;
+                            while ((read = is.read(buffer)) != -1) {
+                                sink.write(buffer, 0, read);
+                                total += read;
+                                if (finalLength > 0) {
+                                    int progress = (int) (total * 100 / finalLength);
+                                    runOnUiThread(() -> {
+                                        binding.progressBar.setProgress(progress);
+                                        binding.textStatus.setText("Uploading... " + progress + "%");
+                                    });
+                                }
                             }
                         }
+                    }
+                };
+                
+                MultipartBody.Part filePart = MultipartBody.Part.createFormData("file", "upload.jpg", requestFile);
+                
+                RequestBody titleBody = RequestBody.create(MultipartBody.FORM, title);
+                RequestBody typeBody = RequestBody.create(MultipartBody.FORM, type);
+                RequestBody descriptionBody = RequestBody.create(MultipartBody.FORM, description);
+                RequestBody patientEmailBody = RequestBody.create(MultipartBody.FORM, patientEmail != null ? patientEmail : "");
 
-                        @Override
-                        public void onFailure(Call<BaseApiResponse<MedicalRecord>> call, Throwable t) {
-                            binding.layoutProgress.setVisibility(View.GONE);
-                            binding.btnCreateRecord.setEnabled(true);
-                            Toast.makeText(AddRecordActivity.this, "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
-                        }
-                    });
+                // Enqueue Retrofit request directly in background thread (Retrofit handles threading internally)
+                repository.records().createRecord(patientEmailBody, titleBody, descriptionBody, typeBody, filePart)
+                        .enqueue(new Callback<BaseApiResponse<MedicalRecord>>() {
+                            @Override
+                            public void onResponse(Call<BaseApiResponse<MedicalRecord>> call, Response<BaseApiResponse<MedicalRecord>> response) {
+                                binding.layoutProgress.setVisibility(View.GONE);
+                                binding.btnCreateRecord.setEnabled(true);
+                                if (response.isSuccessful() && response.body() != null && response.body().success) {
+                                    Toast.makeText(AddRecordActivity.this, "Record uploaded successfully", Toast.LENGTH_SHORT).show();
+                                    finish();
+                                } else {
+                                    Toast.makeText(AddRecordActivity.this, "Upload failed: " + (response.body() != null ? response.body().message : response.code()), Toast.LENGTH_SHORT).show();
+                                }
+                            }
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            Toast.makeText(this, "Failed to read file", Toast.LENGTH_SHORT).show();
-        }
+                            @Override
+                            public void onFailure(Call<BaseApiResponse<MedicalRecord>> call, Throwable t) {
+                                binding.layoutProgress.setVisibility(View.GONE);
+                                binding.btnCreateRecord.setEnabled(true);
+                                Toast.makeText(AddRecordActivity.this, "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                            }
+                        });
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() -> {
+                    binding.layoutProgress.setVisibility(View.GONE);
+                    binding.btnCreateRecord.setEnabled(true);
+                    Toast.makeText(AddRecordActivity.this, "Failed to read file", Toast.LENGTH_SHORT).show();
+                });
+            }
+        }).start();
     }
 
     private void saveLocally(String title, String type, String description, String patientId, String patientEmail, String fileUrl) {
@@ -302,18 +356,6 @@ public class AddRecordActivity extends BaseActivity {
                 finish();
             });
         }).start();
-    }
-
-    private byte[] getBytes(InputStream inputStream) throws Exception {
-        ByteArrayOutputStream byteBuffer = new ByteArrayOutputStream();
-        int bufferSize = 1024;
-        byte[] buffer = new byte[bufferSize];
-
-        int len;
-        while ((len = inputStream.read(buffer)) != -1) {
-            byteBuffer.write(buffer, 0, len);
-        }
-        return byteBuffer.toByteArray();
     }
 
     @Override

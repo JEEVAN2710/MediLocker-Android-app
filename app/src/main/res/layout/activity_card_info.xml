@@ -74,6 +74,8 @@
                     android:scaleType="centerCrop"
                     android:src="@drawable/ic_patient_profile"
                     android:background="#F5F5F5"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />

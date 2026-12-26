@@ -298,7 +298,8 @@ public class BasicNFCWriteActivity extends com.example.medilocker.ui.BaseActivit
                 binding.spinnerBloodGroup.getText().toString().trim(),
                 binding.etEmail.getText().toString().trim(),
                 binding.etPhone.getText().toString().trim(),
-                patientId
+                patientId,
+                null
         );
 
         // Authenticate card first

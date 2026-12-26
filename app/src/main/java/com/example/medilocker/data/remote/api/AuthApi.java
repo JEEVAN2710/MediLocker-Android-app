@@ -2,11 +2,14 @@ package com.example.medilocker.data.remote.api;
 
 import com.google.gson.annotations.SerializedName;
 
+import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
+import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
+import retrofit2.http.Part;
 
 public interface AuthApi {
     class LoginRequest {
@@ -76,6 +79,7 @@ public interface AuthApi {
         public String bloodGroup;
         public String allergies;
         public String emergencyContact;
+        public String profilePhotoUrl;
 
         public String getName() {
             if (name != null && !name.isEmpty()) {
@@ -122,4 +126,8 @@ public interface AuthApi {
 
     @POST("auth/change-password")
     Call<BaseApiResponse<Void>> changePassword(@Body ChangePasswordRequest request);
+
+    @Multipart
+    @POST("auth/upload-profile-photo")
+    Call<BaseApiResponse<String>> uploadProfilePhoto(@Part MultipartBody.Part photo);
 }

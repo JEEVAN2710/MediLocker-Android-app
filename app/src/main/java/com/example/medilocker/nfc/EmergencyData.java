@@ -15,10 +15,11 @@ public class EmergencyData implements Serializable {
     public String email;
     public String phone;
     public String address;
+    public String photoUrl;
 
     public EmergencyData() {}
 
-    public EmergencyData(String name, int age, String gender, String bloodGroup, String allergies, String recentOperation, String emergencyContactName, String emergencyContactPhone, String patientId, String email, String phone, String address) {
+    public EmergencyData(String name, int age, String gender, String bloodGroup, String allergies, String recentOperation, String emergencyContactName, String emergencyContactPhone, String patientId, String email, String phone, String address, String photoUrl) {
         this.name = name;
         this.age = age;
         this.gender = gender;
@@ -31,6 +32,7 @@ public class EmergencyData implements Serializable {
         this.email = email;
         this.phone = phone;
         this.address = address;
+        this.photoUrl = photoUrl;
     }
 
 
@@ -46,6 +48,7 @@ public class EmergencyData implements Serializable {
                 "Phone: " + (phone != null ? phone : "N/A") + "\n" +
                 "Gender: " + (gender != null ? gender : "N/A") + "\n" +
                 "Address: " + (address != null ? address : "N/A") + "\n" +
+                "📷 Photo: " + (photoUrl != null ? photoUrl : "N/A") + "\n" +
                 "Patient ID: " + patientId + "\n" +
                 "━━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
                 "Age: " + age + " years\n" +
@@ -69,4 +72,5 @@ public class EmergencyData implements Serializable {
     public String getEmergencyContactPhone() { return emergencyContactPhone; }
     public String getPatientId() { return patientId; }
     public String getAddress() { return address; }
+    public String getPhotoUrl() { return photoUrl; }
 }

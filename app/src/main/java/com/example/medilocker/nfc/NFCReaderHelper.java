@@ -140,6 +140,7 @@ public class NFCReaderHelper {
                 else if (line.startsWith("Blood Group: ")) data.bloodGroup = line.substring("Blood Group: ".length()).trim();
                 else if (line.startsWith("Email: ")) data.email = line.substring("Email: ".length()).trim();
                 else if (line.startsWith("Phone: ")) data.phone = line.substring("Phone: ".length()).trim();
+                else if (line.startsWith("Photo: ")) data.photoUrl = line.substring("Photo: ".length()).trim();
                 else if (line.startsWith("Patient ID: ")) data.patientId = line.substring("Patient ID: ".length()).trim();
             } catch (Exception e) {
                 Log.e(TAG, "Error parsing basic line: " + line, e);
@@ -164,6 +165,8 @@ public class NFCReaderHelper {
                 else if (line.startsWith("Email: ")) data.email = line.substring("Email: ".length()).trim();
                 else if (line.startsWith("Phone: ")) data.phone = line.substring("Phone: ".length()).trim();
                 else if (line.startsWith("Address: ")) data.address = line.substring("Address: ".length()).trim();
+                else if (line.startsWith("📷 Photo: ")) data.photoUrl = line.substring("📷 Photo: ".length()).trim();
+                else if (line.startsWith("Photo: ")) data.photoUrl = line.substring("Photo: ".length()).trim();
                 else if (line.startsWith("⚠️ ALLERGIES: ")) data.allergies = line.substring("⚠️ ALLERGIES: ".length()).trim();
                 else if (line.startsWith("📋 Recent Operation: ")) data.recentOperation = line.substring("📋 Recent Operation: ".length()).trim();
                 else if (line.startsWith("Patient ID: ")) data.patientId = line.substring("Patient ID: ".length()).trim();

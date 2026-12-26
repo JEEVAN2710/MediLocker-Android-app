@@ -310,7 +310,8 @@ public class UpdateCardActivity extends BaseActivity {
                     contactName, contactPhone, patientId,
                     sharedPrefManager.getEmergencyEmail(),
                     sharedPrefManager.getEmergencyPhone(),
-                    ""
+                    "",
+                    null
             );
             DataValidator.ValidationResult result = DataValidator.validateEmergencyData(data);
             binding.btnWriteToCard.setEnabled(result.isValid);
@@ -373,7 +374,8 @@ public class UpdateCardActivity extends BaseActivity {
                 patientId,
                 sharedPrefManager.getEmergencyEmail(),
                 sharedPrefManager.getEmergencyPhone(),
-                ""
+                "",
+                null
         );
 
         // Final validation

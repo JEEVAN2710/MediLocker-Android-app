@@ -9,6 +9,8 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
+import com.bumptech.glide.Glide;
+import com.example.medilocker.R;
 import com.example.medilocker.data.local.SharedPrefManager;
 import com.example.medilocker.databinding.ActivityDisplayEmergencyDataBinding;
 import com.example.medilocker.nfc.AuditManager;
@@ -93,6 +95,15 @@ public class DisplayEmergencyDataActivity extends BaseActivity {
         binding.tvAddress.setText(emergencyData.address != null ? emergencyData.address : "N/A");
         binding.tvCardId.setText("NFC Card Detected");
         binding.tvLastUpdated.setText("Last Updated: Just now");
+        
+        if (emergencyData.photoUrl != null && !emergencyData.photoUrl.isEmpty() && !"N/A".equals(emergencyData.photoUrl)) {
+            Glide.with(this)
+                .load(emergencyData.photoUrl)
+                .placeholder(R.drawable.ic_heartbeat)
+                .error(R.drawable.ic_heartbeat)
+                .circleCrop()
+                .into(binding.ivHeartbeat);
+        }
     }
 
     private void setupClickListeners() {

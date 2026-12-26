@@ -55,20 +55,52 @@
                         android:layout_marginBottom="16dp">
 
                         <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardProfilePhoto"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             app:cardBackgroundColor="@color/dash_primary"
                             app:cardCornerRadius="45dp"
                             app:strokeWidth="0dp">
 
-                            <TextView
-                                android:id="@+id/textInitials"
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <TextView
+                                    android:id="@+id/textInitials"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="32sp"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:id="@+id/imageProfile"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/btnChangePhoto"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="bottom|end"
+                            app:cardBackgroundColor="@color/dash_primary"
+                            app:cardCornerRadius="14dp"
+                            app:cardElevation="2dp"
+                            app:strokeColor="@color/white"
+                            app:strokeWidth="2dp">
+
+                            <ImageView
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:textColor="@android:color/white"
-                                android:textSize="32sp"
-                                android:textStyle="bold" />
+                                android:padding="6dp"
+                                android:src="@drawable/ic_menu_edit"
+                                app:tint="@color/white" />
                         </com.google.android.material.card.MaterialCardView>
                     </FrameLayout>
 

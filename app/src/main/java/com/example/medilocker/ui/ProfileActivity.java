@@ -1,31 +1,56 @@
 package com.example.medilocker.ui;
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.model.GlideUrl;
+import com.bumptech.glide.load.model.LazyHeaders;
 import com.example.medilocker.R;
 import com.example.medilocker.data.Repository;
+import com.example.medilocker.data.local.SharedPrefManager;
 import com.example.medilocker.data.remote.api.AuthApi;
 import com.example.medilocker.databinding.ActivityProfileBinding;
 import com.example.medilocker.databinding.DialogChangePasswordBinding;
 import com.example.medilocker.databinding.DialogEditProfileBinding;
 import com.example.medilocker.ui.auth.AuthViewModel;
 
+import java.io.InputStream;
 import java.util.Calendar;
+
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
+import okio.BufferedSink;
+import okio.Okio;
+import okio.Source;
 
 public class ProfileActivity extends BaseActivity {
 
     private ActivityProfileBinding binding;
     private AuthViewModel viewModel;
     private AuthApi.UserProfile currentUserProfile;
+
+    private final ActivityResultLauncher<String> photoPickerLauncher = registerForActivityResult(
+            new ActivityResultContracts.GetContent(),
+            uri -> {
+                if (uri != null) {
+                    uploadPhoto(uri);
+                }
+            }
+    );
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -78,6 +103,12 @@ public class ProfileActivity extends BaseActivity {
                 // Password changed successfully
             }
         });
+
+        viewModel.getProfilePhotoUrl().observe(this, url -> {
+            if (url != null) {
+                viewModel.fetchProfile();
+            }
+        });
     }
 
     private void setupListeners() {
@@ -88,6 +119,10 @@ public class ProfileActivity extends BaseActivity {
         });
 
         binding.btnChangePassword.setOnClickListener(v -> showChangePasswordDialog());
+
+        binding.btnChangePhoto.setOnClickListener(v -> {
+            photoPickerLauncher.launch("image/*");
+        });
     }
 
     private void displayProfile(AuthApi.UserProfile profile) {
@@ -128,6 +163,52 @@ public class ProfileActivity extends BaseActivity {
                 }
             }
             binding.textInitials.setText(initials);
+        }
+
+        if (profile.profilePhotoUrl != null && !profile.profilePhotoUrl.isEmpty()) {
+            binding.imageProfile.setVisibility(View.VISIBLE);
+            binding.textInitials.setVisibility(View.GONE);
+            
+            String token = SharedPrefManager.getInstance(this).getAuthToken();
+            GlideUrl glideUrl = new GlideUrl(profile.profilePhotoUrl, new LazyHeaders.Builder()
+                    .addHeader("Authorization", "Bearer " + token)
+                    .build());
+            
+            Glide.with(this)
+                    .load(glideUrl)
+                    .placeholder(R.drawable.ic_nav_profile)
+                    .circleCrop()
+                    .into(binding.imageProfile);
+        } else {
+            binding.imageProfile.setVisibility(View.GONE);
+            binding.textInitials.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void uploadPhoto(Uri uri) {
+        try {
+            InputStream inputStream = getContentResolver().openInputStream(uri);
+            if (inputStream == null) return;
+
+            RequestBody requestBody = new RequestBody() {
+                @Override
+                public MediaType contentType() {
+                    String type = getContentResolver().getType(uri);
+                    return MediaType.parse(type != null ? type : "image/*");
+                }
+
+                @Override
+                public void writeTo(BufferedSink sink) throws java.io.IOException {
+                    try (Source source = Okio.source(getContentResolver().openInputStream(uri))) {
+                        sink.writeAll(source);
+                    }
+                }
+            };
+
+            MultipartBody.Part body = MultipartBody.Part.createFormData("photo", "profile.jpg", requestBody);
+            viewModel.uploadProfilePhoto(body);
+        } catch (Exception e) {
+            Toast.makeText(this, "Failed to upload photo: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 

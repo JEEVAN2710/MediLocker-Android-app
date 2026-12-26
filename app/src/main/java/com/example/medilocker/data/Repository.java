@@ -69,20 +69,27 @@ public class Repository {
         spm.saveAuthToken(token);
         spm.saveRefreshToken(refreshToken);
         spm.saveUser(user.id, user.getName(), user.email, user.role);
+        if (user.profilePhotoUrl != null) {
+            spm.saveProfilePhotoUrl(user.profilePhotoUrl);
+        }
     }
 
     public void updateLocalUserProfile(AuthApi.UserProfile profile) {
         SharedPrefManager spm = SharedPrefManager.getInstance(this.context);
         spm.saveUser(profile.id, profile.getName(), profile.email, profile.role);
+        if (profile.profilePhotoUrl != null) {
+            spm.saveProfilePhotoUrl(profile.profilePhotoUrl);
+        }
     }
 
     public AuthApi.UserProfile getUserProfileFromLocal(Context context) {
         SharedPrefManager spm = SharedPrefManager.getInstance(context);
         AuthApi.UserProfile user = new AuthApi.UserProfile();
         user.id = spm.getUserId();
-        user.firstName = spm.getUserName(); // Using firstName as storage for full name for simplicity
+        user.name = spm.getUserName();
         user.email = spm.getUserEmail();
         user.role = spm.getUserRole();
+        user.profilePhotoUrl = spm.getProfilePhotoUrl();
         return user;
     }
 

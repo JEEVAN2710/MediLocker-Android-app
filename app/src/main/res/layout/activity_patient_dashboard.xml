@@ -81,17 +81,6 @@
                         android:src="@drawable/ic_nav_notifications"
                         app:tint="@color/dash_text_secondary" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnShareAll"
-                        style="@style/Widget.MaterialComponents.Button.Icon"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Share All Records"
-                        android:textAllCaps="false"
-                        android:textColor="@color/white"
-                        app:backgroundTint="@color/dash_primary"
-                        app:cornerRadius="8dp"
-                        app:icon="@drawable/ic_menu_share" />
                 </LinearLayout>
             </RelativeLayout>
 
@@ -431,6 +420,18 @@
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="80dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnShareAll"
+                            style="@style/Widget.MaterialComponents.Button.Icon"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Share All Records"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            app:backgroundTint="@color/dash_primary"
+                            app:cornerRadius="8dp"
+                            app:icon="@drawable/ic_menu_share" />
 
                     </LinearLayout>
                 </androidx.core.widget.NestedScrollView>

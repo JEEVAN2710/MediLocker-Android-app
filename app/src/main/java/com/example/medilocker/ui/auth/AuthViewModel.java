@@ -33,6 +33,7 @@ public class AuthViewModel extends ViewModel {
     private final MutableLiveData<Boolean> verifyOtpSuccess = new MutableLiveData<>();
     private final MutableLiveData<AuthApi.UserProfile> userProfile = new MutableLiveData<>();
     private final MutableLiveData<Boolean> changePasswordSuccess = new MutableLiveData<>();
+    private final MutableLiveData<String> profilePhotoUrl = new MutableLiveData<>();
 
     public AuthViewModel(Repository repository) {
         this.repository = repository;
@@ -46,6 +47,7 @@ public class AuthViewModel extends ViewModel {
     public LiveData<Boolean> getVerifyOtpSuccess() { return verifyOtpSuccess; }
     public LiveData<AuthApi.UserProfile> getUserProfile() { return userProfile; }
     public LiveData<Boolean> getChangePasswordSuccess() { return changePasswordSuccess; }
+    public LiveData<String> getProfilePhotoUrl() { return profilePhotoUrl; }
 
     public void login(String email, String password) {
         isLoading.setValue(true);
@@ -273,6 +275,26 @@ public class AuthViewModel extends ViewModel {
 
             @Override
             public void onFailure(Call<com.example.medilocker.data.remote.api.BaseApiResponse<Void>> call, Throwable t) {
+                handleFailure(t);
+            }
+        });
+    }
+
+    public void uploadProfilePhoto(okhttp3.MultipartBody.Part photo) {
+        isLoading.setValue(true);
+        repository.auth().uploadProfilePhoto(photo).enqueue(new Callback<BaseApiResponse<String>>() {
+            @Override
+            public void onResponse(Call<BaseApiResponse<String>> call, Response<BaseApiResponse<String>> response) {
+                isLoading.setValue(false);
+                if (response.isSuccessful() && response.body() != null && response.body().success) {
+                    profilePhotoUrl.setValue(response.body().data);
+                } else {
+                    error.setValue("Failed to upload photo: " + (response.body() != null ? response.body().message : response.code()));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseApiResponse<String>> call, Throwable t) {
                 handleFailure(t);
             }
         });

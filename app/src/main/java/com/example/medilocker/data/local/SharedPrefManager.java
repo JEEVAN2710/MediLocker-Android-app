@@ -17,6 +17,7 @@ public class SharedPrefManager {
     private static final String KEY_USER_ROLE = "user_role";
     private static final String KEY_USER_NAME = "user_name";
     private static final String KEY_USER_EMAIL = "user_email";
+    private static final String KEY_PROFILE_PHOTO_URL = "profile_photo_url";
     private static final String KEY_NFC_GUIDANCE_SHOWN = "nfc_guidance_shown";
     
     private static final String KEY_EMERGENCY_NAME = "emergency_name";
@@ -99,6 +100,15 @@ public class SharedPrefManager {
     @Nullable
     public String getUserEmail() {
         return prefs.getString(KEY_USER_EMAIL, null);
+    }
+
+    public void saveProfilePhotoUrl(String url) {
+        prefs.edit().putString(KEY_PROFILE_PHOTO_URL, url).apply();
+    }
+
+    @Nullable
+    public String getProfilePhotoUrl() {
+        return prefs.getString(KEY_PROFILE_PHOTO_URL, null);
     }
 
     public boolean isLoggedIn() {

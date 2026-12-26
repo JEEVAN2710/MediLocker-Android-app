@@ -21,7 +21,7 @@ public class NFCTestActivity extends BaseActivity {
         binding.btnSimulateReadSuccess.setOnClickListener(v -> {
             EmergencyData data = new EmergencyData(
                     "Test Patient", 25, "Male", "B+", "Peanuts", "None", 
-                    "Jane Doe", "1234567890", "TEST_P001", "test@example.com", "9876543210", ""
+                    "Jane Doe", "1234567890", "TEST_P001", "test@example.com", "9876543210", "", null
             );
             Intent intent = new Intent(this, DisplayEmergencyDataActivity.class);
             intent.putExtra("emergency_data", data);

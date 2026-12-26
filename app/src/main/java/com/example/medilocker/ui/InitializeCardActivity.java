@@ -292,7 +292,8 @@ public class InitializeCardActivity extends BaseActivity {
                     selectedPatientId,
                     selectedPatient.email,
                     selectedPatient.phone,
-                    ""
+                    "",
+                    null
             );
         } else {
             data = new EmergencyData(
@@ -305,6 +306,7 @@ public class InitializeCardActivity extends BaseActivity {
                     "Emergency Contact", // Placeholder
                     "0000000000", // Placeholder
                     selectedPatientId,
+                    null,
                     null,
                     null,
                     null
